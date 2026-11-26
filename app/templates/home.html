@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block intro %}
+<section class="ocean-hero" id="hero-content" tabindex="-1" aria-labelledby="hero-title">
+  <div class="hero-verse">{% include '_reflection.html' %}</div>
+  <div class="hero-identity"><span class="hero-arabic" lang="ar" dir="rtl">بَحْرٌ</span><span class="hero-wordmark" lang="en" dir="ltr">BAHR</span><span class="hero-kicker">{{ t('Islamic Bookstore') }}</span></div>
+  <div class="hero-message"><h1 id="hero-title">{{ t('An ocean of knowledge') }}</h1><p>{{ t('Discover original works, distinguished scholars and carefully classified editions.') }}</p></div>
+  <div class="hero-actions"><a class="button primary" href="{{ url_for('catalogue') }}">{{ t('Explore the catalogue') }} <span aria-hidden="true">{{ '←' if lang=='ar' else '→' }}</span></a><a class="button ocean-secondary" href="{{ url_for('scholars') }}">{{ t('Browse scholars') }} <span aria-hidden="true">{{ '↖' if lang=='ar' else '↗' }}</span></a></div>
+  <a class="discover-link" href="#main-content">{{ t('Discover more') }} <span aria-hidden="true">↓</span></a>
+</section>
+{% endblock %}
+{% block content %}
+{% if g.user %}
+<section class="home-section"><div class="heading"><h2>{{ t('Explore by subject') }}</h2><a href="{{ url_for('catalogue') }}">{{ t('Catalogue') }}</a></div>
+<div class="subject-grid">{% for c in categories %}<a class="subject-card" href="{{ url_for('catalogue',category=c.category_id) }}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg><strong lang="ar" dir="rtl">{{ c.name_ar }}</strong><span dir="auto">{{ c.name_en }}</span><small>{{ c.work_count }} {{ t('Work' if c.work_count == 1 else 'Works') }}</small></a>{% else %}<p>{{ t('No results.') }}</p>{% endfor %}</div></section>
+<section class="home-section"><div class="heading"><h2>{{ t('Catalogue overview') }}</h2>{% if g.user.role=='administrator' %}<a href="{{ url_for('analytics') }}">{{ t('View analytics') }} <span aria-hidden="true">{{ '↖' if lang=='ar' else '↗' }}</span></a>{% endif %}</div><div class="overview-grid">{% for key,label in [('works','Original works'),('editions','Published editions'),('available','Available volumes')] %}<div class="overview-card"><strong>{{ counts[key] }}</strong><span>{{ t(label) }}</span></div>{% endfor %}</div></section>
+{% else %}<section class="home-section sign-in-prompt"><p>{{ t('Sign in to explore the collection.') }}</p><a class="button" href="{{ url_for('login') }}">{{ t('Sign in') }}</a></section>{% endif %}
+{% endblock %}

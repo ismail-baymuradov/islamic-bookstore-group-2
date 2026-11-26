@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+<div class="heading"><h1>{{ t(title) }}</h1><a class="button" href="{{ url_for('manage_form',name=name) }}">{{ t('New record') }}</a></div>
+<div class="panel table-wrap"><table><thead><tr><th>ID</th>{% for f in fields %}<th>{{ t(f.label) }}</th>{% endfor %}<th>{{ t('Actions') }}</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row[pk] }}</td>{% for f in fields %}<td dir="auto">{% if f.kind=='bool' %}{{ t('Yes' if row[f.name] else 'No') }}{% elif f.kind=='price' %}₺{{ '%.2f'|format(row[f.name]) }}{% elif f.name in labels %}{{ labels[f.name].get(row[f.name],row[f.name]) }}{% else %}{{ t(row[f.name]) if row[f.name] is not none else '—' }}{% endif %}</td>{% endfor %}<td><div class="actions"><a href="{{ url_for('manage_form',name=name,row_id=row[pk]) }}">{{ t('Edit') }}</a>
+{% if name=='customers' %}<a href="{{ url_for('customer_history',customer_id=row[pk]) }}">{{ t('History') }}</a>{% endif %}
+{% if name=='editions' %}<a href="{{ url_for('contributions',kind='edition',parent_id=row[pk]) }}">{{ t('Contributors') }}</a>{% endif %}
+{% if name=='volumes' %}<form class="inline-form" method="post" action="{{ url_for('restock',volume_id=row[pk]) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="number" min="1" name="quantity" required aria-label="{{ t('Quantity') }}"><button>{{ t('Restock') }}</button></form>{% endif %}
+{% if g.user.role=='administrator' and name!='accounts' %}<form method="post" action="{{ url_for('manage_delete',name=name,row_id=row[pk]) }}" onsubmit="return confirm(this.dataset.confirm)" data-confirm="{{ t('Delete this record?') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="danger">{{ t('Delete') }}</button></form>{% endif %}</div></td></tr>{% else %}<tr><td colspan="{{ fields|length+2 }}">{{ t('No results.') }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

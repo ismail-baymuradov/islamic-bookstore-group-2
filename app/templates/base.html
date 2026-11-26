@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bahr · {{ t('Islamic Bookstore') }}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body class="{{ 'reflective' if request.endpoint in ('home','login','farewell') else 'workspace' }} page-{{ request.endpoint or 'unknown' }}">
+<a class="skip-link" href="{{ '#hero-content' if request.endpoint == 'home' else '#main-content' }}">{{ t('Skip to content') }}</a>
+{% if request.endpoint == 'home' %}<div class="home-stage">{% endif %}
+<header><div class="nav"><a class="brand" href="{{ url_for('home') }}"><svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x=".8" y=".8" width="38.4" height="38.4" rx="12" stroke="currentColor"/><path d="M8 17c4-3 8-3 12 0s8 3 12 0M8 23c4-3 8-3 12 0s8 3 12 0M8 29c4-3 8-3 12 0s8 3 12 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M20 8v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="brand-name">{{ t('Bahr') }}</span><small>{{ t('Islamic Bookstore') }}</small></a>
+<div class="nav-actions">
+{% if g.user %}<span>{{ g.user.display_name }} · {{ t('Administrator' if g.user.role == 'administrator' else 'Sales employee') }}</span>{% endif %}
+<form method="post" action="{{ url_for('language') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="destination" value="{{ request.endpoint or 'home' }}"><button class="secondary" name="lang" value="{{ 'en' if lang == 'ar' else 'ar' }}">{{ 'English' if lang == 'ar' else 'ٱلْعَرَبِيَّةُ' }}</button></form>
+{% if not g.user and request.endpoint != 'login' %}<a class="button" href="{{ url_for('login') }}">{{ t('Sign in') }}</a>{% endif %}
+{% if g.user %}<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="secondary">{{ t('Sign out') }}</button></form>{% endif %}
+</div></div>
+{% if g.user %}<nav class="module-nav" aria-label="{{ t('Navigation') }}">
+<a class="{{ 'active' if request.endpoint == 'home' else '' }}" href="{{ url_for('home') }}">{{ t('Home') }}</a>
+<a class="{{ 'active' if request.endpoint == 'scholars' else '' }}" href="{{ url_for('scholars') }}">{{ t('Browse scholars') }}</a>
+<a class="{{ 'active' if request.endpoint in ('catalogue','work_detail','work_form') else '' }}" href="{{ url_for('catalogue') }}">{{ t('Catalogue') }}</a>
+<a class="{{ 'active' if request.endpoint in ('sales','checkout','sale_detail') else '' }}" href="{{ url_for('sales') }}">{{ t('Sales') }}</a>
+<a class="{{ 'active' if request.view_args and request.view_args.get('name')=='customers' or request.endpoint=='customer_history' else '' }}" href="{{ url_for('manage_list',name='customers') }}">{{ t('Customers') }}</a>
+{% if g.user.role=='administrator' %}<a class="{{ 'active' if request.endpoint == 'analytics' else '' }}" href="{{ url_for('analytics') }}">{{ t('Analytics') }}</a>{% for name,label in [('contributors','Contributors'),('categories','Categories'),('publishers','Publishers'),('editions','Editions'),('volumes','Inventory'),('accounts','Accounts')] %}<a class="{{ 'active' if request.view_args and request.view_args.get('name')==name else '' }}" href="{{ url_for('manage_list',name=name) }}">{{ t(label) }}</a>{% endfor %}{% endif %}
+</nav>{% endif %}</header>
+{% if request.endpoint == 'home' %}{% block intro %}{% endblock %}</div>{% endif %}
+<main id="main-content" tabindex="-1">{% for category,message in get_flashed_messages(with_categories=true) %}<p class="notice {{ category }}" role="status">{{ t(message) }}</p>{% endfor %}{% block content %}{% endblock %}</main>
+<footer class="site-footer"><span>Bahr <span aria-hidden="true">·</span> {{ t('Islamic Bookstore') }}</span><span>{{ t('An ocean of knowledge') }}</span></footer>
+</body></html>

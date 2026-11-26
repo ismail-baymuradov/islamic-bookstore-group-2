@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block content %}
+<section class="farewell ocean-art ocean-farewell"><div class="farewell-copy"><div class="hero-verse">{% include '_reflection.html' %}</div><p class="eyebrow">{{ t('You have signed out.') }}</p><h1>{{ t('Until next time.') }}</h1><div class="hero-actions"><a class="button primary" href="{{ url_for('login') }}">{{ t('Sign in') }}</a><a class="button ocean-secondary" href="{{ url_for('home') }}">{{ t('Return home') }}</a></div></div></section>
+{% endblock %}

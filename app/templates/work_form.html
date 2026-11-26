@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<h1>{{ t('Edit work' if work_id is not none else 'New work') }}</h1>
+<form method="post" class="panel stack form"><input type="hidden" name="csrf" value="{{ csrf }}">
+{% for field,label,required in [('original_title','Original title',true),('alternative_title','Alternative title',false),('original_language','Original language',true)] %}<label>{{ t(label) }}<input name="{{ field }}" dir="auto" value="{{ work.get(field) or '' }}" {% if required %}required{% endif %}></label>{% endfor %}
+<label>{{ t('Description') }}<textarea name="description" dir="auto">{{ work.get('description') or '' }}</textarea></label><label>{{ t('Level') }}<select name="learning_level">{% for l in levels %}<option value="{{ l }}" {% if work.get('learning_level','unclassified')==l %}selected{% endif %}>{{ t(l) }}</option>{% endfor %}</select></label><fieldset><legend>{{ t('Categories') }}</legend>{% for c in categories %}<label class="check"><input type="checkbox" name="category" value="{{ c.category_id }}" {% if c.category_id in selected %}checked{% endif %}>{{ c.name_ar if lang=='ar' else c.name_en }}</label>{% endfor %}</fieldset><div class="actions"><button>{{ t('Save') }}</button><a href="{{ url_for('work_detail',work_id=work_id) if work_id is not none else url_for('catalogue') }}">{{ t('Cancel') }}</a></div></form>
+{% endblock %}

@@ -1,0 +1,14 @@
+# Public classroom demonstration. Requires Docker Compose 2.24.4 or newer.
+# Start privately and rotate the seeded accounts before applying this override.
+services:
+  db:
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set a private DB_PASSWORD in .env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set a private APP_DB_PASSWORD in .env}
+    ports: !reset []
+  web:
+    environment:
+      DB_PASSWORD: ${APP_DB_PASSWORD:?Set a private APP_DB_PASSWORD in .env}
+      SECRET_KEY: ${SECRET_KEY:?Set a private SECRET_KEY in .env}
+    ports: !override
+      - "0.0.0.0:80:8000"

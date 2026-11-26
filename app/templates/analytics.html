@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="heading"><div><p class="muted report-kicker">{{ t('Bookstore performance') }}</p><h1>{{ t('Analytics') }}</h1></div><a class="secondary button" href="{{ url_for('catalogue') }}">{{ t('Catalogue') }}</a></div>
+<form method="get" class="panel filters report-filters">
+  <label>{{ t('From date') }}<input type="date" name="start" value="{{ start }}"></label>
+  <label>{{ t('To date') }}<input type="date" name="end" value="{{ end }}"></label>
+  <button>{{ t('Apply filters') }}</button><a class="secondary button" href="{{ url_for('analytics') }}">{{ t('All time') }}</a>
+  <p class="muted wide">{{ t('Sales dates use Istanbul time. Inventory reports show current stock; unsold products are measured across all sales.') }}</p>
+</form>
+<section aria-labelledby="sales-summary"><h2 id="sales-summary">{{ t('Sales summary') }}</h2>
+<div class="report-metrics">
+{% for label,value in [('Revenue','₺%.2f'|format(summary.revenue)),('Completed sales',summary.sales),('Units sold',summary.units)] %}
+<article class="panel stat"><span class="muted">{{ t(label) }}</span><strong>{{ value }}</strong></article>{% endfor %}
+</div></section>
+<section aria-labelledby="catalogue-summary"><h2 id="catalogue-summary">{{ t('Catalogue overview') }}</h2><div class="report-metrics">
+{% for label,value in [('Original works',counts.works),('Published editions',counts.editions),('Available volumes',counts.available),('Copies in stock',counts.copies)] %}
+<article class="panel stat"><span class="muted">{{ t(label) }}</span><strong>{{ value }}</strong></article>{% endfor %}</div></section>
+<section class="panel report-section"><h2>{{ t('Sales by publication language') }}</h2>
+{% for row in languages %}<div class="report-bar"><div class="heading"><span>{{ t(row.publication_language) }}</span><strong>₺{{ '%.2f'|format(row.revenue) }} · {{ row.units_sold }} {{ t('Units') }}</strong></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:{{ row.percent }}%"></div></div></div>{% else %}<p>{{ t('No results.') }}</p>{% endfor %}</section>
+{% for title,rows,id_key,name_key in [('Best-selling works',works,'work_id','original_title'),('Best-selling editions',editions,'edition_id','published_title')] %}
+<section class="panel report-section"><h2>{{ t(title) }}</h2><div class="table-wrap"><table><thead><tr><th scope="col">{{ t('Title') }}</th><th scope="col">{{ t('Units sold') }}</th><th scope="col">{{ t('Revenue') }}</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{% if id_key == 'work_id' %}<a href="{{ url_for('work_detail',work_id=row[id_key]) }}" dir="auto">{{ row[name_key] }}</a>{% else %}<span dir="auto">{{ row[name_key] }}</span>{% endif %}</td><td>{{ row.units_sold }}</td><td>₺{{ '%.2f'|format(row.revenue) }}</td></tr>{% else %}<tr><td colspan="3">{{ t('No results.') }}</td></tr>{% endfor %}</tbody></table></div></section>{% endfor %}
+{% for title,rows in [('Low-stock products',low),('Unsold products',unsold)] %}
+<section class="panel report-section"><h2>{{ t(title) }}</h2><div class="table-wrap"><table><thead><tr><th scope="col">{{ t('Edition') }}</th><th scope="col">{{ t('Volume number') }}</th><th scope="col">{{ t('Stock') }}</th></tr></thead><tbody>{% for row in rows %}<tr><td dir="auto">{{ row.published_title }}</td><td>{{ row.volume_number }}</td><td>{{ row.stock_quantity }}</td></tr>{% else %}<tr><td colspan="3">{{ t('No results.') }}</td></tr>{% endfor %}</tbody></table></div></section>{% endfor %}
+<section class="panel report-section"><h2>{{ t('Collection availability') }}</h2><div class="table-wrap"><table><thead><tr><th scope="col">{{ t('Edition') }}</th><th scope="col">{{ t('Expected volumes') }}</th><th scope="col">{{ t('Missing volumes') }}</th><th scope="col">{{ t('Complete sets') }}</th><th scope="col">{{ t('Set price') }}</th></tr></thead><tbody>{% for row in collections %}<tr><td><a href="{{ url_for('work_detail',work_id=row.work_id) }}" dir="auto">{{ row.published_title }}</a></td><td>{{ row.expected_volume_count }}</td><td>{{ row.missing_volumes }}</td><td>{{ row.complete_sets_available }}</td><td>{% if row.complete_set_price is not none %}₺{{ '%.2f'|format(row.complete_set_price) }}{% else %}—{% endif %}</td></tr>{% else %}<tr><td colspan="5">{{ t('No results.') }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

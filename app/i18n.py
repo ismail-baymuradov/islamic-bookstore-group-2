@@ -1,0 +1,76 @@
+# Interface strings are separate from multilingual catalogue content.
+AR = {
+    'Islamic Bookstore': 'مَكْتَبَةٌ إِسْلَامِيَّةٌ', 'Catalogue': 'فِهْرِسُ ٱلْكُتُبِ',
+    'Sign in': 'تَسْجِيلُ ٱلدُّخُولِ', 'Sign out': 'تَسْجِيلُ ٱلْخُرُوجِ',
+    'Username': 'ٱسْمُ ٱلْمُسْتَخْدِمِ', 'Password': 'كَلِمَةُ ٱلْمُرُورِ',
+    'Invalid credentials or inactive account.': 'بَيَانَاتُ ٱلدُّخُولِ غَيْرُ صَحِيحَةٍ أَوِ ٱلْحِسَابُ غَيْرُ نَشِطٍ.',
+    'Administrator': 'مُدِيرٌ', 'Sales employee': 'مُوَظَّفُ ٱلْمَبِيعَاتِ',
+    'Search': 'بَحْثٌ', 'Title or contributor': 'ٱلْعُنْوَانُ أَوِ ٱلْمُسَاهِمُ',
+    'Subject': 'ٱلْمَوْضُوعُ', 'Language': 'ٱللُّغَةُ', 'Level': 'ٱلْمُسْتَوَى',
+    'Publisher': 'ٱلنَّاشِرُ', 'Any': 'ٱلْكُلُّ', 'In stock only': 'ٱلْمُتَوَفِّرُ فَقَطْ',
+    'Apply filters': 'تَطْبِيقُ ٱلتَّصْفِيَةِ', 'Clear': 'مَسْحٌ', 'Works': 'ٱلْمُؤَلَّفَاتُ',
+    'Editions': 'ٱلطَّبَعَاتُ', 'Volumes': 'ٱلْمُجَلَّدَاتُ', 'View': 'عَرْضٌ',
+    'No results.': 'لَا تُوجَدُ نَتَائِجُ.', 'Original language': 'ٱللُّغَةُ ٱلْأَصْلِيَّةُ',
+    'Contributors': 'ٱلْمُسَاهِمُونَ', 'No contributors recorded.': 'لَا يُوجَدُ مُسَاهِمُونَ مُسَجَّلُونَ.',
+    'Categories': 'ٱلتَّصْنِيفَاتُ', 'Complete sets': 'ٱلْمَجْمُوعَاتُ ٱلْكَامِلَةُ',
+    'Missing volumes': 'ٱلْمُجَلَّدَاتُ ٱلنَّاقِصَةُ', 'Set price': 'سِعْرُ ٱلْمَجْمُوعَةِ',
+    'Volume': 'ٱلْمُجَلَّدُ', 'Price': 'ٱلسِّعْرُ', 'Stock': 'ٱلْمَخْزُونُ',
+    'No volumes registered.': 'لَا تُوجَدُ مُجَلَّدَاتٌ مُسَجَّلَةٌ.', 'No editions registered.': 'لَا تُوجَدُ طَبَعَاتٌ مُسَجَّلَةٌ.',
+    'New work': 'إِضَافَةُ مُؤَلَّفٍ', 'Edit work': 'تَعْدِيلُ ٱلْمُؤَلَّفِ', 'Delete work': 'حَذْفُ ٱلْمُؤَلَّفِ',
+    'Original title': 'ٱلْعُنْوَانُ ٱلْأَصْلِيُّ', 'Alternative title': 'ٱلْعُنْوَانُ ٱلْبَدِيلُ',
+    'Description': 'ٱلْوَصْفُ', 'Save': 'حِفْظٌ', 'Cancel': 'إِلْغَاءٌ', 'Back': 'رُجُوعٌ',
+    'Select at least one category.': 'ٱخْتَرْ تَصْنِيفًا وَاحِدًا عَلَى ٱلْأَقَلِّ.',
+    'Work saved.': 'تَمَّ حِفْظُ ٱلْمُؤَلَّفِ.', 'Work deleted.': 'تَمَّ حَذْفُ ٱلْمُؤَلَّفِ.',
+    'Unable to save. Check the required fields and categories.': 'تَعَذَّرَ ٱلْحِفْظُ. تَحَقَّقْ مِنَ ٱلْحُقُولِ وَٱلتَّصْنِيفَاتِ.',
+    'Cannot delete a work referenced by an edition.': 'لَا يُمْكِنُ حَذْفُ مُؤَلَّفٍ مُرْتَبِطٍ بِطَبْعَةٍ.',
+    'Delete this work?': 'هَلْ تُرِيدُ حَذْفَ هَٰذَا ٱلْمُؤَلَّفِ؟',
+    'beginner': 'مُبْتَدِئٌ', 'intermediate': 'مُتَوَسِّطٌ', 'advanced': 'مُتَقَدِّمٌ', 'unclassified': 'غَيْرُ مُصَنَّفٍ',
+    'author': 'مُؤَلِّفٌ', 'co_author': 'مُؤَلِّفٌ مُشَارِكٌ', 'compiler': 'جَامِعٌ', 'commentator': 'شَارِحٌ',
+    'editor': 'مُحَقِّقٌ', 'annotator': 'مُعَلِّقٌ', 'translator': 'مُتَرْجِمٌ', 'reviewer': 'مُرَاجِعٌ',
+    'Arabic': 'ٱلْعَرَبِيَّةُ', 'English': 'ٱلْإِنْجِلِيزِيَّةُ', 'Turkish': 'ٱلتُّرْكِيَّةُ',
+    'Forbidden': 'غَيْرُ مَسْمُوحٍ', 'Not found': 'غَيْرُ مَوْجُودٍ', 'Invalid request': 'طَلَبٌ غَيْرُ صَحِيحٍ',
+    'Database unavailable': 'قَاعِدَةُ ٱلْبَيَانَاتِ غَيْرُ مُتَاحَةٍ',
+}
+
+AR.update({
+    'Navigation':'ٱلتَّنَقُّلُ', 'Publishers':'دُورُ ٱلنَّشْرِ', 'Inventory':'ٱلْمَخْزُونُ', 'Customers':'ٱلْعُمَلَاءُ', 'Accounts':'ٱلْحِسَابَاتُ', 'Sales':'ٱلْمَبِيعَاتُ',
+    'Full name':'ٱلِاسْمُ ٱلْكَامِلُ', 'Alternative name':'ٱلِاسْمُ ٱلْبَدِيلُ', 'Birth year':'سَنَةُ ٱلْمِيلَادِ', 'Death year':'سَنَةُ ٱلْوَفَاةِ', 'English name':'ٱلِاسْمُ بِٱلْإِنْجِلِيزِيَّةِ', 'Arabic name':'ٱلِاسْمُ بِٱلْعَرَبِيَّةِ', 'Publisher name':'ٱسْمُ ٱلنَّاشِرِ', 'Country':'ٱلْبَلَدُ', 'Work':'ٱلْمُؤَلَّفُ', 'Published title':'عُنْوَانُ ٱلطَّبْعَةِ', 'Publication language':'لُغَةُ ٱلنَّشْرِ', 'Publication year':'سَنَةُ ٱلنَّشْرِ', 'Edition designation':'بَيَانُ ٱلطَّبْعَةِ', 'Format':'نَوْعُ ٱلتَّجْلِيدِ', 'Expected volumes':'عَدَدُ ٱلْمُجَلَّدَاتِ ٱلْمُتَوَقَّعُ', 'Edition':'ٱلطَّبْعَةُ', 'Volume number':'رَقْمُ ٱلْمُجَلَّدِ', 'Volume title':'عُنْوَانُ ٱلْمُجَلَّدِ', 'Email':'ٱلْبَرِيدُ ٱلْإِلِكْتُرُونِيُّ', 'Phone':'ٱلْهَاتِفُ', 'Display name':'ٱلِاسْمُ ٱلظَّاهِرُ', 'Role':'ٱلدَّوْرُ', 'Active':'نَشِطٌ', 'administrator':'مُدِيرٌ', 'sales_employee':'مُوَظَّفُ ٱلْمَبِيعَاتِ',
+    'New record':'إِضَافَةُ سِجِلٍّ', 'Actions':'ٱلْإِجْرَاءَاتُ', 'Yes':'نَعَمْ', 'No':'لَا', 'Edit':'تَعْدِيلٌ', 'History':'ٱلسِّجِلُّ', 'Quantity':'ٱلْكَمِّيَّةُ', 'Restock':'زِيَادَةُ ٱلْمَخْزُونِ', 'Delete':'حَذْفٌ', 'Delete this record?':'هَلْ تُرِيدُ حَذْفَ هَٰذَا ٱلسِّجِلِّ؟', 'Read only':'لِلْقِرَاءَةِ فَقَطْ', 'Select':'ٱخْتَرْ', 'Leave blank to keep the current password.':'ٱتْرُكْهُ فَارِغًا لِلْإِبْقَاءِ عَلَىٰ كَلِمَةِ ٱلْمُرُورِ ٱلْحَالِيَّةِ.', 'Contributor':'ٱلْمُسَاهِمُ', 'Contribution role':'دَوْرُ ٱلْمُسَاهِمِ', 'Add':'إِضَافَةٌ', 'Remove':'إِزَالَةٌ', 'Manage contributions':'إِدَارَةُ ٱلْمُسَاهَمَاتِ',
+    'New sale':'عَمَلِيَّةُ بَيْعٍ جَدِيدَةٌ', 'Customer':'ٱلْعَمِيلُ', 'Anonymous customer':'عَمِيلٌ غَيْرُ مُسَجَّلٍ', 'Complete sale':'إِتْمَامُ ٱلْبَيْعِ', 'Sale':'ٱلْبَيْعُ', 'Date':'ٱلتَّارِيخُ', 'Employee':'ٱلْمُوَظَّفُ', 'Units':'ٱلْوَحَدَاتُ', 'Total':'ٱلْمَجْمُوعُ', 'Unit price':'سِعْرُ ٱلْوَحْدَةِ', 'Subtotal':'ٱلْمَجْمُوعُ ٱلْفَرْعِيُّ',
+    'Record saved.':'تَمَّ حِفْظُ ٱلسِّجِلِّ.', 'Record deleted.':'تَمَّ حَذْفُ ٱلسِّجِلِّ.', 'Inventory replenished.':'تَمَّتْ زِيَادَةُ ٱلْمَخْزُونِ.', 'Contribution updated.':'تَمَّ تَحْدِيثُ ٱلْمُسَاهَمَةِ.', 'Sale completed.':'تَمَّ ٱلْبَيْعُ.', 'Invalid quantity or number.':'ٱلْعَدَدُ أَوِ ٱلْكَمِّيَّةُ غَيْرُ صَحِيحَةٍ.', 'Complete the required fields.':'أَكْمِلِ ٱلْحُقُولَ ٱلْمَطْلُوبَةَ.', 'Enter a positive price with up to two decimal places.':'أَدْخِلْ سِعْرًا مُوجَبًا بِمَنْزِلَتَيْنِ عَشْرِيَّتَيْنِ عَلَى ٱلْأَكْثَرِ.', 'Invalid selection.':'ٱخْتِيَارٌ غَيْرُ صَحِيحٍ.', 'Password must contain 8 to 256 characters.':'يَجِبُ أَنْ يَتَرَاوَحَ طُولُ كَلِمَةِ ٱلْمُرُورِ بَيْنَ ٨ وَ٢٥٦ حَرْفًا.', 'You cannot deactivate or demote your own account.':'لَا يُمْكِنُ تَعْطِيلُ حِسَابِكَ أَوْ تَخْفِيضُ صَلَاحِيَّاتِهِ.', 'At least one active administrator is required.':'يَجِبُ وُجُودُ مُدِيرٍ نَشِطٍ وَاحِدٍ عَلَى ٱلْأَقَلِّ.', 'Check the entered values.':'تَحَقَّقْ مِنَ ٱلْقِيَمِ ٱلْمُدْخَلَةِ.', 'Record could not be saved. Check constraints and referenced records.':'تَعَذَّرَ حِفْظُ ٱلسِّجِلِّ. تَحَقَّقْ مِنَ ٱلْقُيُودِ وَٱلسِّجِلَّاتِ ٱلْمُرْتَبِطَةِ.', 'Record cannot be deleted because it is referenced or required.':'لَا يُمْكِنُ حَذْفُ ٱلسِّجِلِّ لِأَنَّهُ مَطْلُوبٌ أَوْ مُرْتَبِطٌ بِسِجِلَّاتٍ أُخْرَىٰ.', 'Invalid restock quantity.':'كَمِّيَّةُ ٱلتَّزْوِيدِ غَيْرُ صَحِيحَةٍ.', 'Invalid contribution.':'مُسَاهَمَةٌ غَيْرُ صَحِيحَةٍ.', 'Select at least one product and enter valid quantities.':'ٱخْتَرْ مُنْتَجًا وَاحِدًا عَلَى ٱلْأَقَلِّ وَأَدْخِلْ كَمِّيَّاتٍ صَحِيحَةً.', 'Sale rejected. Check stock, collection completeness and customer details. No changes were saved.':'رُفِضَ ٱلْبَيْعُ. تَحَقَّقْ مِنَ ٱلْمَخْزُونِ وَٱكْتِمَالِ ٱلْمَجْمُوعَةِ وَبَيَانَاتِ ٱلْعَمِيلِ. لَمْ تُحْفَظْ أَيُّ تَغْيِيرَاتٍ.',
+    'Enter quantities for individual volumes, complete sets, or both. Stock and prices are verified when the sale is submitted.':'أَدْخِلْ كَمِّيَّاتِ ٱلْمُجَلَّدَاتِ ٱلْمُفْرَدَةِ أَوِ ٱلْمَجْمُوعَاتِ ٱلْكَامِلَةِ أَوْ كِلَيْهِمَا. يَتِمُّ ٱلتَّحَقُّقُ مِنَ ٱلْمَخْزُونِ وَٱلْأَسْعَارِ عِنْدَ إِتْمَامِ ٱلْبَيْعِ.',
+})
+
+AR['Connection interrupted. Check sales history before retrying.'] = 'ٱنْقَطَعَ ٱلِاتِّصَالُ. تَحَقَّقْ مِنْ سِجِلِّ ٱلْمَبِيعَاتِ قَبْلَ إِعَادَةِ ٱلْمُحَاوَلَةِ.'
+
+AR.update({
+    'Bahr':'بَحْرٌ', 'Analytics':'ٱلتَّحْلِيلَاتُ', 'Bookstore performance':'أَدَاءُ ٱلْمَكْتَبَةِ',
+    'From date':'مِنْ تَارِيخٍ', 'To date':'إِلَىٰ تَارِيخٍ', 'All time':'كُلُّ ٱلْفَتَرَاتِ',
+    'Sales dates use Istanbul time. Inventory reports show current stock; unsold products are measured across all sales.':'تُحْسَبُ تَوَارِيخُ ٱلْمَبِيعَاتِ بِتَوْقِيتِ إِسْطَنْبُولَ. تُظْهِرُ تَقَارِيرُ ٱلْمَخْزُونِ ٱلْكَمِّيَّاتِ ٱلْحَالِيَّةَ، وَتَشْمَلُ ٱلْمُنْتَجَاتُ غَيْرُ ٱلْمَبِيعَةِ جَمِيعَ ٱلْفَتَرَاتِ.',
+    'Sales summary':'مُلَخَّصُ ٱلْمَبِيعَاتِ', 'Revenue':'ٱلْإِيرَادَاتُ', 'Completed sales':'ٱلْمَبِيعَاتُ ٱلْمُكْتَمِلَةُ',
+    'Units sold':'ٱلنُّسَخُ ٱلْمَبِيعَةُ', 'Catalogue overview':'نَظْرَةٌ عَامَّةٌ عَلَىٰ ٱلْفِهْرِسِ',
+    'Original works':'ٱلْمُؤَلَّفَاتُ ٱلْأَصْلِيَّةُ', 'Published editions':'ٱلطَّبَعَاتُ ٱلْمَنْشُورَةُ',
+    'Available volumes':'ٱلْمُجَلَّدَاتُ ٱلْمُتَوَفِّرَةُ', 'Copies in stock':'ٱلنُّسَخُ فِي ٱلْمَخْزُونِ',
+    'Sales by publication language':'ٱلْمَبِيعَاتُ حَسَبَ لُغَةِ ٱلنَّشْرِ', 'Best-selling works':'ٱلْمُؤَلَّفَاتُ ٱلْأَكْثَرُ مَبِيعًا',
+    'Best-selling editions':'ٱلطَّبَعَاتُ ٱلْأَكْثَرُ مَبِيعًا', 'Title':'ٱلْعُنْوَانُ',
+    'Low-stock products':'ٱلْمُنْتَجَاتُ قَلِيلَةُ ٱلْمَخْزُونِ', 'Unsold products':'ٱلْمُنْتَجَاتُ غَيْرُ ٱلْمَبِيعَةِ',
+    'Collection availability':'تَوَفُّرُ ٱلْمَجْمُوعَاتِ',
+})
+
+AR.update({
+    'Home':'ٱلرَّئِيسِيَّةُ', 'Skip to content':'ٱنْتَقِلْ إِلَى ٱلْمُحْتَوَىٰ',
+    'An ocean of knowledge':'بَحْرٌ مِنَ ٱلْعِلْمِ', 'Discover more':'ٱكْتَشِفِ ٱلْمَزِيدَ',
+    'Discover original works, distinguished scholars and carefully classified editions.':'ٱكْتَشِفِ ٱلْمُؤَلَّفَاتِ ٱلْأَصْلِيَّةَ وَٱلْعُلَمَاءَ وَٱلطَّبَعَاتِ ٱلْمُصَنَّفَةَ بِعِنَايَةٍ.',
+    'Explore the catalogue':'ٱسْتَكْشِفِ ٱلْفِهْرِسَ', 'Browse scholars':'تَصَفَّحِ ٱلْعُلَمَاءَ',
+    'Explore by subject':'ٱسْتَكْشِفْ حَسَبَ ٱلْمَوْضُوعِ', 'View analytics':'عَرْضُ ٱلتَّحْلِيلَاتِ',
+    'Sign in to explore the collection.':'سَجِّلِ ٱلدُّخُولَ لِٱسْتِكْشَافِ ٱلْمَجْمُوعَةِ.',
+    'Your bookstore workspace':'مَسَاحَةُ عَمَلِ ٱلْمَكْتَبَةِ', 'Welcome back.':'مَرْحَبًا بِعَوْدَتِكَ.',
+    'Sign in with your bookstore account.':'سَجِّلِ ٱلدُّخُولَ بِحِسَابِ ٱلْمَكْتَبَةِ.',
+    'You have signed out.':'تَمَّ تَسْجِيلُ ٱلْخُرُوجِ.', 'Until next time.':'إِلَىٰ لِقَاءٍ آخَرَ.',
+    'Return home':'ٱلْعَوْدَةُ إِلَى ٱلرَّئِيسِيَّةِ', 'Qur’anic reflection':'تَدَبُّرٌ قُرْءَانِيٌّ',
+    'Al-Kahf · 18:109':'ٱلْكَهْفُ · ١٨:١٠٩', 'English rendering of the meaning':'تَقْرِيبُ ٱلْمَعْنَىٰ بِٱلْإِنْجِلِيزِيَّةِ',
+    'Scholars and contributors':'ٱلْعُلَمَاءُ وَٱلْمُسَاهِمُونَ',
+    'Explore people connected to the catalogue.':'ٱسْتَكْشِفِ ٱلْأَشْخَاصَ ٱلْمُرْتَبِطِينَ بِٱلْفِهْرِسِ.',
+    'View related works':'عَرْضُ ٱلْمُؤَلَّفَاتِ ٱلْمُرْتَبِطَةِ',
+    'No contributors recorded.':'لَا يُوجَدُ مُسَاهِمُونَ مُسَجَّلُونَ.',
+})

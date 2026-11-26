@@ -1,0 +1,38 @@
+# Local demonstration. Public hosting requires the separate deployment configuration.
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: islamic_bookstore
+      POSTGRES_USER: bookstore_admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-local-demo-db-only}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:-local-demo-app-only}
+    ports:
+      - "127.0.0.1:${DB_HOST_PORT:-5432}:5432"
+    volumes:
+      - bookstore_data:/var/lib/postgresql/data
+      - ./database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U bookstore_admin -d islamic_bookstore"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  web:
+    build: ./app
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: islamic_bookstore
+      DB_USER: bookstore_web
+      DB_PASSWORD: ${APP_DB_PASSWORD:-local-demo-app-only}
+      SECRET_KEY: ${SECRET_KEY:-local-demo-session-key-not-for-public-use}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  bookstore_data:
