@@ -16,7 +16,7 @@ Open http://localhost:8000. If the restricted login has not yet been provisioned
 
 ## Initial setup (only if not already completed)
 
-Copy `.env.example` to `.env` if it does not exist. Supply distinct random values for `APP_DB_PASSWORD` and `SECRET_KEY`, and the correct `DB_PASSWORD` for the existing database. Keep `COOKIE_SECURE=0` for local HTTP. Never commit `.env`.
+A fresh local demonstration can run without an `.env` file. For a customized installation, copy `.env.example` to `.env`. Supply distinct random values for `APP_DB_PASSWORD` and `SECRET_KEY`, and the correct `DB_PASSWORD` for the existing database. Keep `COOKIE_SECURE=0` for local HTTP. Never commit `.env`.
 
 For an existing volume where the five database SQL initialization scripts have already run:
 
@@ -63,7 +63,7 @@ Use disposable records wherever possible. Successful sales are deliberately perm
 7. In a disposable test database, record a mixed purchase (one complete set plus one individual volume of that set). Verify the receipt combines quantities, stock decreases correctly, and the customer's history contains the purchase. Submit an empty sale and attempt a purchase exceeding available stock; verify no sale or inventory change is committed. An incomplete edition must show zero complete sets.
 8. Switch to Arabic and verify forms, menus and messages appear right-to-left. Stored titles and names remain in their recorded language. Switch back to English.
 
-The administrator analytics page is available at `/analytics`. It includes live catalogue and stock counts, revenue, completed sales and units sold, sales rankings by work and edition, language revenue, low-stock products, unsold products and complete collection availability. Dates are inclusive Istanbul calendar dates; the sales reports respect the selected period while inventory and unsold-product reports remain current and all-time respectively. The employee must receive HTTP 403 when requesting `/analytics`. The visual refinement is included; public deployment remains a separate deliverable. The shared design tokens are documented in `DESIGN.md`.
+The administrator analytics page is available at `/analytics`. It includes live catalogue and stock counts, revenue, completed sales and units sold, sales rankings by work and edition, language revenue, low-stock products, unsold products and complete collection availability. Dates are inclusive Istanbul calendar dates; the sales reports respect the selected period while inventory and unsold-product reports remain current and all-time respectively. The employee must receive HTTP 403 when requesting `/analytics`. The visual refinement is included, and the application is deployed at https://bahr-bookstore.site. The shared design tokens are documented in `DESIGN.md`.
 
 ## Analytics verification
 
@@ -80,19 +80,23 @@ For the untouched demonstration seed, the expected analytics totals are 4 works,
 
 ## Bahr visual interface
 
-The public landing page is now `/`. The protected catalogue has moved to `/catalogue`; existing work-detail, management, checkout and analytics URLs remain unchanged. `/scholars` is a read-only contributor directory for both signed-in roles. Its links filter the catalogue by exact contributor ID. The subject cards and inventory counts use live data after login. Guests do not receive database counts or staff information. Signing out clears the authenticated session and displays a farewell page.
+The public homepage presents the Bahr identity,
+ocean-inspired imagery and Al-Kahf 18:109.
 
-The locally bundled `app/static/ocean.webp` is an original procedurally rendered ocean illustration, not a photograph copied from another site. All other imagery is limited to simple interface icons. The Arabic text of Al-Kahf 18:109 was checked against https://quran.com/al-kahf/109/tafsirs/ar-tafsir-jalalayn; the English sentence is a rendering of its meaning, not a quotation from a named translation. The verse is kept in a separate reflective section on the welcome, login and farewell pages. No external image or font service is required.
+The application supports English and Arabic,
+responsive layouts and right-to-left rendering.
 
-To apply the update, overwrite `app/`, `DESIGN.md` and this README from the archive, preserving `database/`, `sql/`, `.env`, and `compose.yaml`. Then rebuild:
+The protected catalogue is available at `/catalogue`.
+The scholar directory is available at `/scholars`.
+Administrative and transactional pages retain
+the shared visual design and role-based permissions.
 
-```sh
-docker compose up -d --build web
-docker compose exec -T web python -m unittest -v test_analytics test_navigation
-```
+## Public deployment
 
-The seven read-only tests require active administrator and employee accounts. Manually verify real login credentials, subject and contributor links, mobile navigation, Arabic switching, and logout. Do not reset the database. Verify existing CRUD and checkout using disposable data as described above.
+Live application: https://bahr-bookstore.site
 
-## Photographic interface update
+Caddy handles HTTPS and forwards requests to
+Gunicorn and Flask within the Docker network.
+PostgreSQL is not publicly exposed.
 
-Extract this update over the existing project root. Run `powershell -ExecutionPolicy Bypass -File .\download-ocean-photos.ps1` to retrieve the two selected Unsplash photographs (optional; bundled fallback crops work offline). Run `docker compose up -d --build --force-recreate --no-deps web`. Open `/` and `/login`, then run `docker compose exec -T web python -m unittest -v test_analytics test_navigation`. No database scripts or volume reset are needed. See OCEAN-PHOTOS.md for asset provenance.
+See `deploy/DEPLOYMENT.md` for server configuration.

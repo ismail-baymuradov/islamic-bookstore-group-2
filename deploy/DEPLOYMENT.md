@@ -1,27 +1,107 @@
-# Deploying Bahr to a Linux VM
+# Bahr — Deployment Guide
 
-Use a new Ubuntu 24.04 LTS VM (2 GB RAM or more recommended), SSH public-key authentication, and Docker Engine with Compose 2.24.4 or newer. Keep the cloud firewall's inbound TCP 80 closed until credentials have been rotated; allow SSH only from trusted source addresses. Do not allow inbound TCP 5432. Check pricing and credits before creating the VM.
+Live website: https://bahr-bookstore.site
 
-Install Docker using https://docs.docker.com/engine/install/ubuntu/ and install Git and OpenSSL. Clone the public team repository on the server and enter its root directory. Confirm that the supplied photograph is cleared for public use and the repository contains no private records or credentials.
+## Infrastructure
 
-Run on the fresh server (use `sudo` for Docker if required):
+- AWS EC2, Ubuntu Server 24.04 LTS
+- Docker Engine and Docker Compose 2.24.4 or newer
+- Caddy reverse proxy with automatic HTTPS
+- Gunicorn and Flask
+- PostgreSQL 17 with persistent storage
+- Namecheap domain registration and DNS
 
-```sh
-bash deploy/create-server-env.sh
-sudo docker compose up -d --build
-sudo docker compose ps
-sudo docker compose exec -T web python -m unittest -v test_analytics test_navigation
-sudo docker compose exec -T web python - < deploy/rotate_demo_passwords.py
-```
+## Initial deployment
 
-Save the newly printed test credentials securely. Do not publish them. Use only the seeded synthetic records in this server database. Apply the public port override after credential rotation:
+The following initialization procedure is intended
+for a new server, not an existing installation.
 
-```sh
-sudo docker compose -f compose.yaml -f compose.public.yaml up -d
-sudo docker compose -f compose.yaml -f compose.public.yaml ps
-curl -f http://127.0.0.1/ -o /dev/null
-```
+Install Docker, Docker Compose, Git and OpenSSL.
 
-Allow inbound TCP 80 in the cloud firewall (prefer evaluator/team source IPs when feasible). Check `http://PUBLIC_IP/` from another device/network. Never open TCP 5432; the public override removes the database port mapping entirely. Plain HTTP is suitable only for a restricted, temporary classroom demonstration; use HTTPS for normal remote login. If HTTPS is configured, set COOKIE_SECURE=1 and enable TLS through the chosen reverse proxy. Do not use personal/reused passwords or private customer data.
+Clone the project repository:
 
-Share the live demonstration credentials with the professor privately. Public README credentials are for local clones. Update the public URL in README after confirming accessibility. When changing the configuration or publishing new application code, use the same Compose file combination. After grading, shut down the deployment or remove the cloud resources if no longer needed; check remaining disk/IP charges. Do not delete the project database volume unless intentionally discarding it.
+    git clone https://github.com/ismail-baymuradov/islamic-bookstore-group-2.git
+    cd islamic-bookstore-group-2
+
+Generate private environment variables:
+
+    bash deploy/create-server-env.sh
+
+Start the private application:
+
+    docker compose up -d --build
+
+Run application tests:
+
+    docker compose exec -T web python -m unittest -v test_analytics test_navigation
+
+Rotate the seeded demonstration passwords before
+enabling public access:
+
+    docker compose exec -T web python - < deploy/rotate_demo_passwords.py
+
+Store the generated credentials privately.
+
+## DNS configuration
+
+Configure the domain's A record to point to the
+EC2 public IPv4 address.
+
+Configure www as a CNAME pointing to the main domain.
+
+If the EC2 public IP changes, update the A record
+and verify DNS resolution before testing HTTPS.
+
+## Network security
+
+Allow inbound TCP:
+
+- 22: trusted administration IP addresses only
+- 80: public HTTP
+- 443: public HTTPS
+
+Do not expose PostgreSQL port 5432 or Gunicorn
+port 8000 publicly.
+
+## HTTPS deployment
+
+Validate the public configuration:
+
+    docker compose -f compose.yaml -f compose.public.yaml config --quiet
+
+Start the public deployment:
+
+    docker compose -f compose.yaml -f compose.public.yaml up -d
+
+Caddy automatically obtains and renews TLS
+certificates and redirects HTTP requests to HTTPS.
+
+Verify the running services:
+
+    docker compose -f compose.yaml -f compose.public.yaml ps
+
+Inspect certificate and proxy logs:
+
+    docker compose -f compose.yaml -f compose.public.yaml logs --tail=80 caddy
+
+Verify HTTPS:
+
+    curl -I https://bahr-bookstore.site
+
+## Maintenance
+
+Use the same two Compose files when managing
+the public deployment.
+
+Preserve the database and Caddy volumes.
+Never use docker compose down -v unless
+intentionally deleting persistent data.
+
+Keep .env and SSH private keys outside version control.
+
+Monitor AWS usage and available credits.
+Stopping EC2 may change its public IP address.
+Update DNS after restarting if necessary.
+
+Use synthetic demonstration data only.
+Share public-server account credentials privately.

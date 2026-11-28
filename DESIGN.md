@@ -17,7 +17,7 @@ These are approximate visual proportions rather than rigid coverage targets. All
 
 **Bahr** — THE ISLAMIC BOOKSTORE
 
-**Knowledge across generations.**
+**An ocean of knowledge**
 
 Discover original works, distinguished scholars and carefully classified editions.
 

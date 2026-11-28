@@ -4,7 +4,7 @@ A database-backed bookstore management application for classical and contemporar
 
 ## Technology
 
-PostgreSQL 17, Python/Flask, Psycopg, Jinja, Gunicorn, Docker Compose. The database contains 13 relational tables, integrity triggers, a transaction-safe checkout function and reporting views. The interface supports English and Arabic.
+PostgreSQL 17, Python/Flask, Psycopg, Jinja, Gunicorn, Docker Compose, Caddy, AWS EC2. The database contains 13 relational tables, integrity triggers, a transaction-safe checkout function and reporting views. The interface supports English and Arabic.
 
 ## Run locally
 
@@ -34,11 +34,30 @@ docker compose exec -T db psql -v ON_ERROR_STOP=1 -U bookstore_admin -d islamic_
 
 The second command uses shell input redirection (Bash); on Windows, use DBeaver to execute `sql/tests.sql` instead. Database tests are intended for a fresh demonstration installation, and roll back changes. See `sql/concurrency_test.md` for concurrent sales testing. See `README-database.md`, `README-web.md` and `DESIGN.md` for additional implementation details.
 
-## Public demonstration
+## Public deployment
 
-Public URL: **to be recorded after deployment**.
+Live website: **https://bahr-bookstore.site**
 
-Deploy on a Linux VM using the separate `compose.public.yaml` override. See `deploy/DEPLOYMENT.md`. Do not expose PostgreSQL to the internet. The default local demonstration passwords must not be reused on a publicly reachable host. Use only synthetic data; HTTP does not encrypt logins. Configure trusted HTTPS for normal remote authenticated access, or restrict HTTP to a temporary classroom demonstration with test-only credentials. Do not use this as a production service without additional security review.
+Bahr is deployed on AWS EC2 using Ubuntu 24.04 LTS
+and Docker Compose. Caddy provides automatic HTTPS,
+TLS certificate renewal and reverse proxy services.
+
+Architecture:
+
+Internet → Caddy → Gunicorn/Flask → PostgreSQL 17
+
+Only ports 80 and 443 are publicly exposed.
+The application and database communicate over
+the private Docker network.
+
+Public deployment credentials are distributed
+privately to authorized evaluators.
+The documented default accounts are for local use only.
+
+See `deploy/DEPLOYMENT.md` for deployment instructions.
+
+This application is intended for academic demonstration
+and uses synthetic customer and sales data.
 
 ## Project files
 
@@ -46,4 +65,3 @@ Deploy on a Linux VM using the separate `compose.public.yaml` override. See `dep
 - `app/`: Flask application, templates, stylesheet and static images.
 - `sql/`: queries, tests and concurrency procedure.
 - `deploy/`: server configuration and deployment instructions.
-- `OCEAN-PHOTOS.md`: photographic asset provenance and credits; verify rights to the supplied photograph before publishing.
